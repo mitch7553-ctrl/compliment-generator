@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A little dose of kindness, confidence, and laughter. Discover 100 unique compliments.">
+    <meta name="theme-color" content="#F8F9FA">
+
+    <title>Compliment Generator | A Little Daily Positivity</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Decorative animated background -->
+    <div class="ambient" aria-hidden="true">
+        <span class="ambient-orb orb-one"></span>
+        <span class="ambient-orb orb-two"></span>
+        <span class="ambient-orb orb-three"></span>
+        <span class="ambient-star star-one">✳</span>
+        <span class="ambient-star star-two">✦</span>
+        <span class="ambient-star star-three">✧</span>
+        <span class="ambient-ring"></span>
+    </div>
+
+    <main class="app-container">
+
+        <aside class="intro">
+
+            <div class="brand">
+                <span>✳</span>
+                GOOD VIBES CLUB
+                <small>VOL. 01 / 100</small>
+            </div>
+
+            <p class="eyebrow">
+                THE INTERNET NEEDED MORE KINDNESS.
+            </p>
+
+            <div class="hero-title">
+                A little<br>
+                more <em>joy.</em>
+                <span class="hero-spark">✳</span>
+            </div>
+
+            <p class="intro-copy">
+                A pocket-sized collection of 100 reasons to smile.
+                A little silly, a little sweet, and entirely for you.
+            </p>
+
+            <div class="stickers" aria-hidden="true">
+                <span>GOOD<br>ENERGY ✷</span>
+                <span>100%<br>human vibes</span>
+                <span>☺</span>
+            </div>
+
+            <div class="intro-bottom">
+                01 — 100
+                <span></span>
+                COLLECT THEM ALL
+            </div>
+
+        </aside>
+
+        <div class="card-column">
+
+            <section class="compliment-card" aria-labelledby="app-title">
+
+                <header class="card-header">
+
+                    <div class="badge">
+                        <span aria-hidden="true">✦</span>
+                        A LITTLE DAILY POSITIVITY
+                    </div>
+
+                    <h1 id="app-title">
+                        Compliment Generator<span class="title-dot">.</span>
+                    </h1>
+
+                    <p class="subtitle">
+                        Good vibes look good on you.
+                    </p>
+
+                </header>
+
+                <!-- Fixed-size compliment display -->
+
+                <div class="compliment-display"
+                     id="compliment-display"
+                     data-theme="kindness">
+
+                    <div class="panel-decoration" aria-hidden="true">
+                        <span class="panel-ring ring-top"></span>
+                        <span class="panel-ring ring-bottom"></span>
+                        <span class="panel-star panel-star-left">✦</span>
+                        <span class="panel-star panel-star-right">✧</span>
+                        <span class="quote-mark">“</span>
+                    </div>
+
+                    <div class="compliment-content" id="compliment-content">
+
+                        <span class="category-tag" id="category-tag">
+                            A little kindness
+                        </span>
+
+                        <!-- Animated mascot -->
+
+                        <div class="illustration" aria-hidden="true">
+
+                            <div class="orbit orbit-a"></div>
+                            <div class="orbit orbit-b"></div>
+
+                            <span class="mini-star ms-one">✦</span>
+                            <span class="mini-star ms-two">✧</span>
+                            <span class="mini-star ms-three">✷</span>
+
+                            <div class="mascot">
+                                <div class="face">
+                                    <i></i>
+                                    <i></i>
+                                    <b></b>
+                                </div>
+                            </div>
+
+                            <div class="emoji-bubble">
+                                <span id="compliment-emoji">💛</span>
+                            </div>
+
+                        </div>
+
+                        <p id="compliment-text"
+                           aria-live="polite"
+                           aria-atomic="true">
+
+                            You are capable of more than you realize.
+
+                        </p>
+
+                    </div>
+
+                    <div class="sparkle-layer"
+                         id="sparkle-layer"
+                         aria-hidden="true">
+                    </div>
+
+                    <span class="panel-caption" aria-hidden="true">
+                        MADE TO MAKE YOU SMILE
+                    </span>
+
+                </div>
+
+                <!-- Compliment progress tracker -->
+
+                <div class="progress-area">
+
+                    <div class="progress-label">
+                        <span>Good vibes collected</span>
+                        <span id="progress-count">01 / 100</span>
+                    </div>
+
+                    <progress id="compliment-progress"
+                              value="1"
+                              max="100"
+                              aria-label="Compliments discovered in this round">
+
+                        1 of 100
+
+                    </progress>
+
+                </div>
+
+                <!-- Generate button -->
+
+                <button id="generate-btn" type="button">
+
+                    <span class="button-sparkle" aria-hidden="true">
+                        ✦
+                    </span>
+
+                    <span>Get a New Compliment</span>
+
+                    <span class="button-arrow" aria-hidden="true">
+                        ↗
+                    </span>
+
+                </button>
+
+                <p class="card-footer">
+                    100 little reminders of how awesome you are.
+                </p>
+
+            </section>
+
+            <footer class="page-footer">
+                A small internet corner for big smiles.
+                <span aria-hidden="true">♡</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
