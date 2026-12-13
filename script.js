@@ -1,265 +1,753 @@
 "use strict";
 
-/* =========================================
+/* ==========================================
    1. COMPLIMENT COLLECTION
 
-   100 unique compliments.
-   5 categories with 20 compliments each.
-========================================= */
+   100 unique, quirky compliments
+========================================== */
 
 const compliments = [
 
-    // CATEGORY 1: KINDNESS AND ENCOURAGEMENT (1–20)
+    // 1 - 10
 
-    "You are capable of more than you realize.",
-    "The world is a better place with you in it.",
-    "Your kindness makes a bigger difference than you know.",
-    "You have an incredible ability to overcome challenges.",
-    "Your unique perspective is something to celebrate.",
-    "You are making progress, even when it doesn't feel like it.",
-    "Your determination is truly inspiring.",
-    "You bring something special to every room you enter.",
-    "You deserve to be proud of how far you've come.",
-    "Your creativity makes the ordinary extraordinary.",
-    "You are stronger than you give yourself credit for.",
-    "Your willingness to learn is one of your greatest strengths.",
-    "You don't have to be perfect to be extraordinary.",
-    "Someone appreciates you more than you realize.",
-    "Your potential is greater than your doubts.",
-    "You have the courage to create positive change.",
-    "Your effort matters, even when nobody is watching.",
-    "You have so many wonderful qualities worth celebrating.",
-    "Every small step you take is something to be proud of.",
-    "You are enough, exactly as you are.",
+    "You're the bonus fry at the bottom of life's takeout bag.",
 
-    // CATEGORY 2: FAMILY-FRIENDLY HUMOR (21–40)
+    "Your personality deserves its own limited-edition cereal.",
 
-    "You're the human equivalent of finding an extra fry at the bottom of the bag.",
-    "If being awesome were a sport, you'd have your own cereal box.",
-    "You're cooler than the other side of the pillow.",
-    "You have the kind of energy that makes even Mondays reconsider their attitude.",
-    "If you were a potato, you'd be a spectacular tater tot.",
-    "You're proof that the universe occasionally gets its recipes exactly right.",
-    "Your smile could probably get a stubborn printer to work.",
-    "You're more delightful than a perfectly timed sneeze that actually happens.",
+    "You're cooler than a penguin wearing sunglasses.",
+
+    "Even Mondays would put on a nice shirt to meet you.",
+
+    "If you were a potato, you'd be the supreme tater tot.",
+
+    "You're the reason the universe should offer an encore.",
+
+    "Your smile could persuade a printer to stop jamming.",
+
+    "You're as satisfying as a perfectly peeled sticker.",
+
     "If good vibes were Wi-Fi, you'd have full bars everywhere.",
-    "You're the plot twist that makes an ordinary day worth watching.",
-    "Even a grumpy cat would consider sharing its favorite chair with you.",
-    "You're like a bonus level in a game nobody knew had bonus levels.",
-    "Your personality has more sparkle than a freshly cleaned spoon.",
+
+    "You're the plot twist that saves an otherwise boring movie.",
+
+
+    // 11 - 20
+
+    "A grumpy cat would probably let you sit on its chair.",
+
+    "You're the secret bonus level of an ordinary Tuesday.",
+
+    "Your personality shines brighter than a freshly polished spoon.",
+
     "You deserve a standing ovation from a room full of penguins.",
-    "You're the kind of person a golden retriever would write a song about.",
-    "If you were a browser tab, you'd be the one I actually meant to keep open.",
-    "You're as satisfying as peeling the protective film off a new gadget.",
-    "You're so delightful, even the elevator music would change to your theme song.",
-    "You're the unexpected cookie in a tin that usually contains sewing supplies.",
-    "If compliments were pancakes, you'd deserve the whole stack.",
 
-    // CATEGORY 3: CONFIDENCE AND GROWTH (41–60)
+    "A golden retriever would absolutely write a song about you.",
 
-    "You can be a work in progress and a masterpiece at the same time.",
-    "Your quiet persistence is just as impressive as a big victory.",
-    "You have a talent for turning uncertainty into opportunity.",
-    "Your courage shows up in the small things you do every day.",
-    "You bring your own kind of brilliance to the table.",
-    "You have permission to take up space and shine.",
-    "Your willingness to try again says a lot about your character.",
-    "You are building something wonderful, one small decision at a time.",
-    "You have the strength to change your mind and the wisdom to grow.",
-    "Your best qualities aren't measured by how busy you are.",
-    "You can make meaningful progress at your own pace.",
-    "You have an impressive ability to learn from the unexpected.",
-    "Your curiosity is a compass worth trusting.",
-    "You deserve the same patience you give to others.",
-    "You bring more to the world than any checklist could capture.",
-    "Your imperfections make your story wonderfully human.",
-    "You are allowed to celebrate the things that seem small to everyone else.",
-    "Your resilience has its own quiet kind of power.",
-    "You don't need permission to be proud of yourself.",
-    "You have something valuable to offer before you have everything figured out.",
+    "You're the browser tab everyone actually wants to keep open.",
 
-    // CATEGORY 4: CREATIVITY AND PERSONALITY (61–80)
+    "You're as delightful as finding money in an old coat.",
 
-    "Your imagination makes the world a little less ordinary.",
-    "You notice the lovely details that other people might miss.",
-    "Your ideas have a way of opening new windows in familiar rooms.",
-    "You have a gift for making complicated things feel approachable.",
-    "Your sense of wonder is a rare and wonderful thing.",
-    "You make curiosity look like an adventure.",
-    "Your perspective adds a color nobody else thought to use.",
-    "You have a knack for finding interesting possibilities in everyday things.",
-    "Your originality is refreshing in a world full of copies.",
-    "You make the process of figuring things out feel worthwhile.",
-    "Your enthusiasm is a wonderful invitation to explore.",
-    "You have the kind of imagination that deserves its own little universe.",
-    "Your questions are often just as valuable as your answers.",
-    "You make room for ideas that haven't found their voice yet.",
-    "You have a wonderful way of connecting dots others don't see.",
-    "Your personality is a lovely combination of unexpected ingredients.",
-    "You remind people that there's more than one way to do something well.",
-    "Your thoughtful observations make conversations richer.",
-    "You have a talent for making the familiar feel fresh.",
-    "The world needs more of your particular flavor of interesting.",
+    "Elevator music should be replaced with your theme song.",
 
-    // CATEGORY 5: EVERYDAY MAGIC (81–100)
+    "You're the actual cookie in a sewing-supply cookie tin.",
 
-    "You make ordinary moments feel a little more special.",
-    "Your presence is like a warm mug on a chilly morning.",
-    "You have a way of making people feel included.",
-    "The little things you do can leave a lasting impression.",
-    "You bring a little sunshine without needing to announce it.",
-    "You are the kind of company that makes time feel well spent.",
-    "Your thoughtfulness is a gift that doesn't need wrapping paper.",
-    "You make the world feel a little more welcoming.",
-    "Your laughter is a lovely addition to any day.",
-    "You deserve days filled with good snacks and even better company.",
-    "You bring warmth to places that could use a little more of it.",
-    "You have a way of making simple things memorable.",
-    "Your genuine interest in others is something special.",
-    "You are worth celebrating on the most ordinary Tuesday.",
-    "Your small acts of kindness can travel farther than you imagine.",
-    "You make being yourself look like a wonderful idea.",
-    "Your presence can be a little pocket of calm in a busy world.",
-    "You deserve to enjoy the good things without feeling you have to earn them.",
-    "You are a delightful chapter in the stories of the people you meet.",
-    "You make today a little brighter just by being part of it."
+    "If compliments were pancakes, you'd get the whole stack.",
+
+
+    // 21 - 30
+
+    "You're the human version of a perfectly ripe avocado.",
+
+    "Your ideas have more bounce than a trampoline convention.",
+
+    "You could make a spreadsheet feel like a surprise party.",
+
+    "You're the cherry on a sundae that already had two cherries.",
+
+    "Even a cactus would consider giving you a hug.",
+
+    "Your brain deserves a tiny parade with tiny trumpets.",
+
+    "You're the popcorn kernel that got extra butter.",
+
+    "You have the charisma of a dog riding in a convertible.",
+
+    "You're more refreshing than finding an empty checkout line.",
+
+    "Your laugh deserves its own ringtone.",
+
+
+    // 31 - 40
+
+    "You're the reason a group chat is worth unmuting.",
+
+    "If charm were a vegetable, you'd be a whole farmers market.",
+
+    "You're the deluxe edition of a perfectly good human.",
+
+    "Your imagination could keep a unicorn employed full-time.",
+
+    "You're the surprise mozzarella stick nobody ordered but everyone wanted.",
+
+    "You make ordinary conversations feel like bonus footage.",
+
+    "You're the comfy socks of the friendship world.",
+
+    "Even a traffic cone would look stylish next to you.",
+
+    "You're the extra scoop that the ice cream shop forgot to charge for.",
+
+    "Your sense of humor deserves a tiny trophy shaped like a banana.",
+
+
+    // 41 - 50
+
+    "You're a walking upgrade with no annoying installation screen.",
+
+    "If kindness were confetti, you'd need a broom.",
+
+    "You're the person a houseplant would choose as its emergency contact.",
+
+    "Your creativity could turn a cardboard box into a five-star resort.",
+
+    "You're the good part of a song that everyone rewinds.",
+
+    "Your vibes are fresher than pajamas straight from the dryer.",
+
+    "You're the reason a boring room needs a disco ball.",
+
+    "If smiles earned points, you'd unlock the secret dragon.",
+
+    "You're more welcome than a snow day with no homework.",
+
+    "Your presence is like discovering the remote was beside you all along.",
+
+
+    // 51 - 60
+
+    "You're the human equivalent of a zipper that never gets stuck.",
+
+    "A duck would cross the entire pond just to say hello to you.",
+
+    "You're as brilliant as a flashlight with brand-new batteries.",
+
+    "Your personality has excellent seasoning.",
+
+    "You're the surprise discount at the checkout of life.",
+
+    "If coolness had a thermostat, you'd confuse it.",
+
+    "You're the kind of rare find a treasure map would brag about.",
+
+    "Your jokes could make a statue crack a smile.",
+
+    "You're a five-star review in a world of buffering videos.",
+
+    "Even a sock lost in the laundry would feel found around you.",
+
+
+    // 61 - 70
+
+    "You're the extra cheese on the pizza of existence.",
+
+    "Your energy could power a small parade of toy robots.",
+
+    "You're the reason imaginary high fives were invented.",
+
+    "If you were a cloud, you'd rain tiny compliments.",
+
+    "You're the human version of a successful first pancake.",
+
+    "Your brain has a very entertaining collection of fireworks.",
+
+    "You're the friend a wizard would invite on a side quest.",
+
+    "You're as comforting as a blanket with absolutely no itchy corners.",
+
+    "Your presence is a free upgrade to the good seats.",
+
+    "You're the reason a rubber duck would learn to dance.",
+
+
+    // 71 - 80
+
+    "You make awkward silences feel like dramatic pauses.",
+
+    "You're the delightful exception to Murphy's law.",
+
+    "Your ideas could give a light bulb an inferiority complex.",
+
+    "You're the perfect amount of weird, like a dinosaur in a bow tie.",
+
+    "You have the energy of a birthday party that serves breakfast.",
+
+    "You're the special ingredient nobody can quite identify but everybody loves.",
+
+    "Your style could convince a scarecrow to change careers.",
+
+    "You're the squeaky-clean whiteboard before a brilliant idea.",
+
+    "You make a rainy day feel like it has a secret snack drawer.",
+
+    "You're the golden ticket in a box of ordinary granola bars.",
+
+
+    // 81 - 90
+
+    "If enthusiasm were a kite, yours would need air traffic control.",
+
+    "You're the tiny umbrella that makes a glass of juice fancy.",
+
+    "Your friendliness could negotiate peace between two stubborn shopping carts.",
+
+    "You're the reason a playlist gets a second volume.",
+
+    "You're more entertaining than a squirrel attempting parkour.",
+
+    "Your smile has the enthusiasm of a freshly opened bag of chips.",
+
+    "You're the human equivalent of getting every green light.",
+
+    "A museum of excellent humans would put you near the entrance.",
+
+    "You make life feel like a board game with extra turns.",
+
+    "You're the unexpectedly good pen in a drawer full of duds.",
+
+
+    // 91 - 100
+
+    "Your personality is a fruit salad with absolutely no disappointing melon.",
+
+    "You're the reason a tiny dinosaur would wear a party hat.",
+
+    "If good company were a currency, you'd be a very fancy bank.",
+
+    "You're as memorable as a llama in a business meeting.",
+
+    "Your optimism could convince a toaster to dream bigger.",
+
+    "You're the little victory that deserves a ridiculously large medal.",
+
+    "You're the secret ingredient in a recipe called a good day.",
+
+    "Your presence makes even a plain bagel feel like a celebration.",
+
+    "You're the reason the imaginary applause button is worn out.",
+
+    "You're a certified masterpiece with a bonus side of silliness."
 
 ];
 
 
-/* =========================================
-   2. CATEGORY THEMES
-========================================= */
+/* ==========================================
+   2. JOKE COLLECTION
 
-const themes = [
+   50 family-friendly jokes
+========================================== */
 
+const jokes = [
+
+    // Joke 1
     {
-        name: "A little kindness",
-        key: "kindness",
-        emojis: [
-            "💛", "☀️", "🌻", "🫶", "✨"
-        ]
+        setup: "Why don't skeletons fight each other?",
+        punchline: "They don't have the guts."
     },
 
+    // Joke 2
     {
-        name: "A little laughter",
-        key: "funny",
-        emojis: [
-            "🍟", "🥳", "😎", "🦦", "🥔",
-            "🌈", "🖨️", "😄", "📶", "🎬",
-            "🐈", "🎮", "✨", "🐧", "🐶",
-            "💻", "🎁", "🎵", "🍪", "🥞"
-        ]
+        setup: "What do you call a bear with no teeth?",
+        punchline: "A gummy bear!"
     },
 
+    // Joke 3
     {
-        name: "A confidence boost",
-        key: "confidence",
-        emojis: [
-            "🚀", "🌟", "💪", "🦋", "🏆"
-        ]
+        setup: "Why did the scarecrow win an award?",
+        punchline: "He was outstanding in his field."
     },
 
+    // Joke 4
     {
-        name: "Creative energy",
-        key: "creative",
-        emojis: [
-            "🎨", "💡", "🪄", "🧩", "🌱"
-        ]
+        setup: "What do you call a fake noodle?",
+        punchline: "An impasta!"
     },
 
+    // Joke 5
     {
-        name: "Everyday magic",
-        key: "everyday",
-        emojis: [
-            "🌷", "☕", "🌈", "🍓", "💖"
-        ]
+        setup: "Why did the bicycle fall over?",
+        punchline: "It was two-tired."
+    },
+
+    // Joke 6
+    {
+        setup: "What do clouds wear under their clothes?",
+        punchline: "Thunderwear!"
+    },
+
+    // Joke 7
+    {
+        setup: "Why couldn't the leopard play hide-and-seek?",
+        punchline: "Because he was always spotted."
+    },
+
+    // Joke 8
+    {
+        setup: "What do you call cheese that isn't yours?",
+        punchline: "Nacho cheese!"
+    },
+
+    // Joke 9
+    {
+        setup: "Why did the computer go to the doctor?",
+        punchline: "It had a virus."
+    },
+
+    // Joke 10
+    {
+        setup: "What do you call a sleeping dinosaur?",
+        punchline: "A dino-snore."
+    },
+
+    // Joke 11
+    {
+        setup: "Why are elevator jokes so good?",
+        punchline: "They work on many levels."
+    },
+
+    // Joke 12
+    {
+        setup: "What did one ocean say to the other ocean?",
+        punchline: "Nothing. They just waved."
+    },
+
+    // Joke 13
+    {
+        setup: "Why was the math book sad?",
+        punchline: "It had too many problems."
+    },
+
+    // Joke 14
+    {
+        setup: "What do you call a pile of cats?",
+        punchline: "A meowtain!"
+    },
+
+    // Joke 15
+    {
+        setup: "Why don't eggs tell jokes?",
+        punchline: "They might crack each other up."
+    },
+
+    // Joke 16
+    {
+        setup: "What kind of tree fits in your hand?",
+        punchline: "A palm tree."
+    },
+
+    // Joke 17
+    {
+        setup: "Why was the broom late?",
+        punchline: "It overswept."
+    },
+
+    // Joke 18
+    {
+        setup: "What do you call a duck that loves fireworks?",
+        punchline: "A firequacker!"
+    },
+
+    // Joke 19
+    {
+        setup: "Why did the cookie go to the hospital?",
+        punchline: "Because it felt crummy."
+    },
+
+    // Joke 20
+    {
+        setup: "What do you call a cow with no legs?",
+        punchline: "Ground beef."
+    },
+
+    // Joke 21
+    {
+        setup: "Why did the programmer quit his job?",
+        punchline: "Because he didn't get arrays."
+    },
+
+    // Joke 22
+    {
+        setup: "Why do programmers prefer dark mode?",
+        punchline: "Because light attracts bugs."
+    },
+
+    // Joke 23
+    {
+        setup: "Why did the smartphone need glasses?",
+        punchline: "It lost its contacts."
+    },
+
+    // Joke 24
+    {
+        setup: "Why did the keyboard need a vacation?",
+        punchline: "It was losing control."
+    },
+
+    // Joke 25
+    {
+        setup: "What is a computer's favorite snack?",
+        punchline: "Microchips!"
+    },
+
+    // Joke 26
+    {
+        setup: "Why was the robot so tired?",
+        punchline: "It had a hard drive."
+    },
+
+    // Joke 27
+    {
+        setup: "Why did the tomato turn red?",
+        punchline: "It saw the salad dressing."
+    },
+
+    // Joke 28
+    {
+        setup: "What do you call a snowman in summer?",
+        punchline: "A puddle."
+    },
+
+    // Joke 29
+    {
+        setup: "What did the zero say to the eight?",
+        punchline: "Nice belt!"
+    },
+
+    // Joke 30
+    {
+        setup: "Why did the banana visit the doctor?",
+        punchline: "It wasn't peeling well."
+    },
+
+    // Joke 31
+    {
+        setup: "What musical instrument is found in the bathroom?",
+        punchline: "A tuba toothpaste."
+    },
+
+    // Joke 32
+    {
+        setup: "Why did the golfer bring two pairs of pants?",
+        punchline: "In case he got a hole in one."
+    },
+
+    // Joke 33
+    {
+        setup: "Why are fish so smart?",
+        punchline: "Because they live in schools."
+    },
+
+    // Joke 34
+    {
+        setup: "What do you call a dog that can do magic?",
+        punchline: "A Labracadabrador!"
+    },
+
+    // Joke 35
+    {
+        setup: "What do you call a fashionable lawn?",
+        punchline: "The grass is always greener on its runway."
+    },
+
+    // Joke 36
+    {
+        setup: "Why did the mushroom get invited to the party?",
+        punchline: "Because he was a fungi."
+    },
+
+    // Joke 37
+    {
+        setup: "Why did the picture go to jail?",
+        punchline: "It was framed."
+    },
+
+    // Joke 38
+    {
+        setup: "What is a pirate's favorite letter?",
+        punchline: "You'd think R, but his first love is the C."
+    },
+
+    // Joke 39
+    {
+        setup: "Why can't your nose be twelve inches long?",
+        punchline: "Because then it would be a foot."
+    },
+
+    // Joke 40
+    {
+        setup: "What did the left eye say to the right eye?",
+        punchline: "Between us, something smells."
+    },
+
+    // Joke 41
+    {
+        setup: "Why was the calendar nervous?",
+        punchline: "Its days were numbered."
+    },
+
+    // Joke 42
+    {
+        setup: "What do you call an alligator wearing a vest?",
+        punchline: "An investigator!"
+    },
+
+    // Joke 43
+    {
+        setup: "Why did the orange stop rolling?",
+        punchline: "It ran out of juice."
+    },
+
+    // Joke 44
+    {
+        setup: "What is a penguin's favorite relative?",
+        punchline: "Aunt Arctica."
+    },
+
+    // Joke 45
+    {
+        setup: "Why was the belt arrested?",
+        punchline: "For holding up a pair of pants."
+    },
+
+    // Joke 46
+    {
+        setup: "Why did the invisible man turn down the job offer?",
+        punchline: "He couldn't see himself doing it."
+    },
+
+    // Joke 47
+    {
+        setup: "Why was the vacuum cleaner feeling unappreciated?",
+        punchline: "Everyone expected it to pick up after them."
+    },
+
+    // Joke 48
+    {
+        setup: "Why did the pencil tell such great stories?",
+        punchline: "It always had a point."
+    },
+
+    // Joke 49
+    {
+        setup: "What do you call a group of musical whales?",
+        punchline: "An orca-stra."
+    },
+
+    // Joke 50
+    {
+        setup: "Why did the moon skip dinner?",
+        punchline: "It was already full."
     }
 
 ];
 
 
-/* =========================================
-   3. DOM ELEMENTS
-========================================= */
+/* ==========================================
+   3. CORNER ICON COLLECTION
+========================================== */
 
-// Select the HTML elements that JavaScript controls.
+const icons = [
 
-const complimentText =
-    document.getElementById("compliment-text");
+    // Animals
+    "🐶", "🐱", "🐼", "🐨", "🦊",
+    "🐸", "🐧", "🦉", "🦋", "🐝",
+    "🦄", "🐙", "🦦", "🐢", "🦩",
 
-const generateButton =
-    document.getElementById("generate-btn");
+    // Food
+    "🍕", "🍔", "🍟", "🍩", "🍪",
+    "🍉", "🍓", "🍒", "🥑", "🥨",
+    "🍦", "🧁", "🥞", "🍿", "🥔",
 
-const display =
-    document.getElementById("compliment-display");
+    // Nature
+    "🌻", "🌷", "🌵", "🌈", "☀️",
+    "🌙", "⭐", "🌸", "🍀", "🌴",
+    "🌊", "🍄", "❄️", "🌺", "🍁",
 
-const content =
-    document.getElementById("compliment-content");
+    // Activities
+    "🎮", "🎨", "🎸", "🎵", "🎈",
+    "🎉", "🎲", "🧩", "🎯", "🏆",
+    "🚀", "🛸", "🪁", "🎪", "🎩",
 
-const categoryTag =
-    document.getElementById("category-tag");
+    // Expressions
+    "😎", "🥳", "😄", "🤩", "🤓",
+    "😂", "😊", "😉", "😇", "🤠",
 
-const emoji =
-    document.getElementById("compliment-emoji");
+    // Decorative symbols
+    "💛", "💜", "💚", "💙", "🧡",
+    "✨", "💎", "👑", "💡", "🎁",
+    "🪄", "💫", "🫶", "✌️", "🔥",
 
-const progress =
-    document.getElementById("compliment-progress");
+    // Technology and miscellaneous
+    "🤖", "💻", "📷", "🕹️", "⌚",
+    "🧸", "🛼", "🪩", "🧃", "☕"
+
+];
+
+
+/* ==========================================
+   4. CORNER COLOR COLLECTION
+========================================== */
+
+const colors = [
+
+    "#FFD166",
+    "#FFADAD",
+    "#BCE8D5",
+    "#D9C5FF",
+    "#A0C4FF",
+    "#FFC6FF",
+    "#CAFFBF",
+    "#FDFFB6",
+    "#FFB884",
+    "#BDB2FF",
+    "#9BF6FF",
+    "#F4A7B9",
+    "#C7E9B0",
+    "#BDE0FE",
+    "#E7C6FF",
+    "#F9DCC4",
+    "#FFE5A5",
+    "#A8E6CF",
+    "#FFAAA5",
+    "#CDB4DB"
+
+];
+
+
+/* ==========================================
+   5. DOM ELEMENTS
+========================================== */
+
+const card = document.getElementById("card");
+
+const message = document.getElementById("message");
+
+const punchline = document.getElementById("punch");
+
+const dots = document.getElementById("dots");
+
+const topCircle = document.getElementById("top");
+
+const bottomCircle = document.getElementById("bottom");
+
+const complimentButton =
+    document.getElementById("compliment");
+
+const jokeButton =
+    document.getElementById("joke");
+
+const progressBar =
+    document.getElementById("progress");
 
 const progressCount =
-    document.getElementById("progress-count");
+    document.getElementById("count");
 
-const sparkleLayer =
-    document.getElementById("sparkle-layer");
-
-
-// Detect whether the user prefers reduced animations.
-
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-);
+const ranks =
+    document.querySelectorAll(".rank");
 
 
-/* =========================================
-   4. APPLICATION STATE
-========================================= */
+/* ==========================================
+   6. APPLICATION STATE
+========================================== */
 
-// Each category contains 20 compliments.
+// Total number of available cards.
 
-const groupSize = 20;
-
-// Stores the indexes of compliments not yet displayed.
-
-let remaining = [];
-
-// Tracks the most recently displayed compliment.
-
-let previousIndex = -1;
-
-// Tracks the number of compliments discovered.
-
-let discovered = 0;
+const totalCards = compliments.length + jokes.length;
 
 
-/* =========================================
-   5. FISHER-YATES SHUFFLE
-========================================= */
+// Delay before displaying a joke's punchline.
 
-// Randomizes an array without introducing duplicates.
+const punchlineDelay = 3000;
+
+
+// Separate decks prevent repeated content.
+
+let complimentDeck = [];
+
+let jokeDeck = [];
+
+
+// Track previous cards.
+
+let previousCompliment = -1;
+
+let previousJoke = -1;
+
+
+// Track previous corner decorations.
+
+let previousIcons = [];
+
+let previousTopColor = "";
+
+let previousBottomColor = "";
+
+
+// Track the active joke timer.
+
+let punchlineTimer = null;
+
+
+// Store unique cards discovered by the user.
+
+const discoveredCards = new Set();
+
+
+/* ==========================================
+   7. RANDOM ITEM SELECTION
+========================================== */
+
+// Select a random item from an array.
+
+function randomItem(items) {
+
+    const index = Math.floor(
+        Math.random() * items.length
+    );
+
+    return items[index];
+
+}
+
+
+// Select a random item while excluding previous values.
+
+function randomDifferent(items, excluded = []) {
+
+    const availableItems = items.filter(
+        item => !excluded.includes(item)
+    );
+
+    return randomItem(availableItems);
+
+}
+
+
+/* ==========================================
+   8. FISHER-YATES SHUFFLE
+========================================== */
+
+// Shuffle an array into a randomized order.
 
 function shuffle(items) {
 
     for (let i = items.length - 1; i > 0; i--) {
 
-        // Generate a random index between 0 and i.
-
         const j = Math.floor(
             Math.random() * (i + 1)
         );
 
-        // Swap the two array elements.
-
-        [items[i], items[j]] = [items[j], items[i]];
+        [items[i], items[j]] =
+            [items[j], items[i]];
 
     }
 
@@ -268,281 +756,445 @@ function shuffle(items) {
 }
 
 
-/* =========================================
-   6. START A NEW ROUND
-========================================= */
+/* ==========================================
+   9. CREATE A SHUFFLED DECK
+========================================== */
 
-function startRound() {
+function createDeck(collection, previousIndex) {
 
-    // Create an array of indexes from 0 to 99.
-    // Shuffle the array into a random order.
+    // Generate an array containing all collection indexes.
 
-    remaining = shuffle(
-        compliments.map((_, index) => index)
+    const deck = collection.map(
+        (_, index) => index
     );
 
-    // Reset the progress counter.
 
-    discovered = 0;
+    // Randomize the order.
 
-    // Prevent the final compliment from the previous
-    // round from immediately repeating.
+    shuffle(deck);
 
-    const last = remaining.length - 1;
+
+    // Prevent immediate repetition between rounds.
+
+    const lastIndex = deck.length - 1;
 
     if (
-        remaining[last] === previousIndex &&
-        last > 0
+        lastIndex > 0 &&
+        deck[lastIndex] === previousIndex
     ) {
 
-        const swapIndex = Math.floor(
-            Math.random() * last
-        );
-
-        [remaining[last], remaining[swapIndex]] =
-            [remaining[swapIndex], remaining[last]];
+        [deck[0], deck[lastIndex]] =
+            [deck[lastIndex], deck[0]];
 
     }
+
+    return deck;
 
 }
 
 
-/* =========================================
-   7. DISPLAY A COMPLIMENT
-========================================= */
+/* ==========================================
+   10. RANDOMIZE CORNER DECORATIONS
+========================================== */
 
-function showCompliment(index, animate = true) {
+function updateDecorations() {
 
-    // Update application state.
-
-    previousIndex = index;
-
-    discovered++;
+    // Give each corner a distinct icon and refresh both on every draw.
+    const topIcon = randomDifferent(icons, previousIcons);
+    const bottomIcon = randomDifferent(icons, [...previousIcons, topIcon]);
 
 
-    // Determine which of the five categories
-    // the selected compliment belongs to.
+    // The circles use different background colors.
 
-    const theme = themes[
-        Math.floor(index / groupSize)
-    ];
+    const topColor = randomDifferent(
+        colors,
+        [previousTopColor]
+    );
 
-
-    // Select the appropriate emoji.
-
-    const emojiIndex =
-        (index % groupSize) % theme.emojis.length;
-
-
-    // Update the card's color theme.
-
-    display.dataset.theme = theme.key;
+    const bottomColor = randomDifferent(
+        colors,
+        [topColor, previousBottomColor]
+    );
 
 
-    // Update the category label and emoji.
+    // Apply the new decorations.
 
-    categoryTag.textContent = theme.name;
+    topCircle.textContent = topIcon;
 
-    emoji.textContent = theme.emojis[emojiIndex];
+    bottomCircle.textContent = bottomIcon;
+
+    topCircle.style.backgroundColor = topColor;
+
+    bottomCircle.style.backgroundColor = bottomColor;
+
+
+    // Remember these values for the next card.
+
+    previousIcons = [topIcon, bottomIcon];
+
+    previousTopColor = topColor;
+
+    previousBottomColor = bottomColor;
+
+}
+
+
+/* ==========================================
+   11. CANCEL PREVIOUS PUNCHLINE
+========================================== */
+
+// Prevent an old punchline from appearing when
+// another compliment or joke has been selected.
+
+function cancelPunchline() {
+
+    clearTimeout(punchlineTimer);
+
+    punchlineTimer = null;
+
+    punchline.hidden = true;
+
+    punchline.textContent = "";
+
+    dots.hidden = true;
+
+}
+
+
+/* ==========================================
+   12. UPDATE PLAYING CARD SYMBOLS
+========================================== */
+
+function updateRanks(type) {
+
+    ranks.forEach(rank => {
+
+        if (type === "compliment") {
+
+            rank.innerHTML = "C<br>♥";
+
+        } else {
+
+            rank.innerHTML = "J<br>♣";
+
+        }
+
+    });
+
+}
+
+
+/* ==========================================
+   13. UPDATE COLLECTION PROGRESS
+========================================== */
+
+function updateProgress(type, index) {
+
+    // Begin a new collection round after
+    // all 150 cards have been discovered.
+
+    if (discoveredCards.size === totalCards) {
+
+        discoveredCards.clear();
+
+    }
+
+
+    // Store the unique card identifier.
+
+    discoveredCards.add(
+        `${type}:${index}`
+    );
+
+
+    const discovered = discoveredCards.size;
+
+
+    // Update the progress bar.
+
+    progressBar.max = totalCards;
+
+    progressBar.value = discovered;
+
+
+    // Update the numerical progress.
+
+    progressCount.textContent =
+        `${discovered} / ${totalCards}`;
+
+}
+
+
+/* ==========================================
+   14. CARD-DEALING ANIMATION
+========================================== */
+
+function animateCard() {
+
+    // Respect the user's reduced-motion preference.
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+
+        return;
+
+    }
+
+
+    // Remove the animation class.
+
+    card.classList.remove("deal");
+
+
+    // Force the browser to recalculate the layout.
+
+    void card.offsetWidth;
+
+
+    // Restart the animation.
+
+    card.classList.add("deal");
+
+}
+
+
+/* ==========================================
+   15. DISPLAY A COMPLIMENT
+========================================== */
+
+function showCompliment(index, initial = false) {
+
+    // Stop any pending joke punchline.
+
+    cancelPunchline();
+
+
+    // Set the card type.
+
+    card.dataset.type = "compliment";
+
+
+    // Update playing card symbols.
+
+    updateRanks("compliment");
 
 
     // Display the selected compliment.
 
-    complimentText.textContent = compliments[index];
+    message.textContent = compliments[index];
 
-    complimentText.scrollTop = 0;
+
+    // Track the selected compliment.
+
+    previousCompliment = index;
+
+
+    // Randomize the corner decorations.
+
+    updateDecorations();
 
 
     // Update the progress tracker.
 
-    progress.max = compliments.length;
-
-    progress.value = discovered;
-
-    progress.textContent =
-        `${discovered} of ${compliments.length}`;
+    updateProgress("compliment", index);
 
 
-    // Format the progress counter as 01 / 100.
+    // Animate unless this is the initial card.
 
-    progressCount.textContent =
-        `${String(discovered).padStart(2, "0")} / ${compliments.length}`;
+    if (!initial) {
 
-
-    // Trigger animations unless reduced motion is enabled.
-
-    if (animate && !reducedMotion.matches) {
-
-        animateCompliment();
-
-        createSparkles();
+        animateCard();
 
     }
 
 }
 
 
-/* =========================================
-   8. GENERATE A NEW COMPLIMENT
-========================================= */
+/* ==========================================
+   16. GENERATE A COMPLIMENT
+========================================== */
 
 function generateCompliment() {
 
-    // If all 100 compliments have been displayed,
-    // start another randomized round.
+    // Refill the deck when all compliments
+    // have been displayed.
 
-    if (remaining.length === 0) {
+    if (complimentDeck.length === 0) {
 
-        startRound();
+        complimentDeck = createDeck(
+            compliments,
+            previousCompliment
+        );
 
     }
 
 
-    // Remove the next index from the shuffled array.
-    // Removing it prevents repetition during the round.
+    // Remove the next compliment from the deck.
 
-    const nextIndex = remaining.pop();
-
-
-    // Display the selected compliment.
-
-    showCompliment(nextIndex);
-
-}
+    const index = complimentDeck.pop();
 
 
-/* =========================================
-   9. COMPLIMENT REVEAL ANIMATION
-========================================= */
+    // Display the compliment.
 
-function animateCompliment() {
-
-    // Remove the previous animation class.
-
-    content.classList.remove("fade-in");
-
-
-    // Force the browser to recalculate the layout.
-    // This allows the animation to restart.
-
-    void content.offsetWidth;
-
-
-    // Replay the animation.
-
-    content.classList.add("fade-in");
+    showCompliment(index);
 
 }
 
 
-/* =========================================
-   10. SPARKLE PARTICLE ANIMATION
-========================================= */
+/* ==========================================
+   17. DISPLAY A JOKE
+========================================== */
 
-function createSparkles() {
+function showJoke(index) {
 
-    // Remove any remaining particles from
-    // the previous animation.
+    // Cancel any previous joke timer.
 
-    sparkleLayer.replaceChildren();
-
-
-    // Generate nine decorative particles.
-
-    for (let i = 0; i < 9; i++) {
-
-        const sparkle = document.createElement("span");
+    cancelPunchline();
 
 
-        // Calculate the direction of each particle.
+    // Select the joke object.
 
-        const angle = (i / 9) * Math.PI * 2;
-
-
-        // Randomize its travel distance.
-
-        const distance = 65 + Math.random() * 55;
+    const selectedJoke = jokes[index];
 
 
-        // Apply the sparkle CSS class.
+    // Change the card type.
 
-        sparkle.className = "sparkle";
-
-
-        // Alternate between two sparkle shapes.
-
-        sparkle.textContent =
-            i % 2 === 0 ? "✦" : "✧";
+    card.dataset.type = "joke";
 
 
-        // Calculate horizontal movement.
+    // Update playing card symbols.
 
-        sparkle.style.setProperty(
-            "--dx",
-            `${Math.cos(angle) * distance}px`
+    updateRanks("joke");
+
+
+    // Display the setup immediately.
+
+    message.textContent = selectedJoke.setup;
+
+
+    // Display the waiting indicator.
+
+    dots.hidden = false;
+
+
+    // Track the selected joke.
+
+    previousJoke = index;
+
+
+    // Update decorations and progress.
+
+    updateDecorations();
+
+    updateProgress("joke", index);
+
+    animateCard();
+
+
+    // Reveal the punchline after three seconds.
+
+    punchlineTimer = setTimeout(() => {
+
+        // Hide the waiting indicator.
+
+        dots.hidden = true;
+
+
+        // Display the joke's punchline.
+
+        punchline.textContent =
+            selectedJoke.punchline;
+
+        punchline.hidden = false;
+
+
+        // Clear the timer reference.
+
+        punchlineTimer = null;
+
+    }, punchlineDelay);
+
+}
+
+
+/* ==========================================
+   18. GENERATE A JOKE
+========================================== */
+
+function generateJoke() {
+
+    // Refill the joke deck when it is empty.
+
+    if (jokeDeck.length === 0) {
+
+        jokeDeck = createDeck(
+            jokes,
+            previousJoke
         );
-
-
-        // Calculate vertical movement.
-
-        sparkle.style.setProperty(
-            "--dy",
-            `${Math.sin(angle) * distance}px`
-        );
-
-
-        // Rotate the particle during its animation.
-
-        sparkle.style.setProperty(
-            "--spin",
-            `${i * 35}deg`
-        );
-
-
-        // Automatically remove the particle when
-        // the animation has finished.
-
-        sparkle.addEventListener(
-            "animationend",
-            () => sparkle.remove(),
-            { once: true }
-        );
-
-
-        // Add the particle to the animation layer.
-
-        sparkleLayer.appendChild(sparkle);
 
     }
 
+
+    // Remove the next joke from the deck.
+
+    const index = jokeDeck.pop();
+
+
+    // Display the selected joke.
+
+    showJoke(index);
+
 }
 
 
-/* =========================================
-   11. APPLICATION INITIALIZATION
-========================================= */
+/* ==========================================
+   19. EVENT LISTENERS
+========================================== */
 
-// Prepare the first randomized round.
+// Generate a compliment when the first button is clicked.
 
-startRound();
+complimentButton.addEventListener(
+    "click",
+    generateCompliment
+);
 
 
-// Remove the welcome compliment from the shuffled
-// collection because it will be displayed first.
+// Generate a joke when the second button is clicked.
 
-remaining = remaining.filter(
+jokeButton.addEventListener(
+    "click",
+    generateJoke
+);
+
+
+/* ==========================================
+   20. APPLICATION INITIALIZATION
+========================================== */
+
+// Prepare the two randomized decks.
+
+complimentDeck = createDeck(
+    compliments,
+    previousCompliment
+);
+
+jokeDeck = createDeck(
+    jokes,
+    previousJoke
+);
+
+
+// Remove the first compliment because it
+// will automatically appear on page load.
+
+complimentDeck = complimentDeck.filter(
     index => index !== 0
 );
 
 
-// Display the welcome compliment without animation.
+// Display the welcome compliment.
 
-showCompliment(0, false);
-
-
-// Listen for button clicks.
-
-generateButton.addEventListener(
-    "click",
-    generateCompliment
-);
+showCompliment(0, true);
